@@ -1,81 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>Product Review Form</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
-    .error { color: red; font-size: 14px; }
-    input, textarea { display: block; margin-bottom: 10px; width: 300px; padding: 8px; }
-    button { padding: 8px 12px; }
-  </style>
+  <title>Number Validation</title>
+  <script>
+    function validateNumber() {
+      let num = document.getElementById("num").value;
+      if (!/^\d{4}$/.test(num)) {
+        alert("Enter exactly 4 digits!");
+        return;
+      }
+      if (num[0] == "0") {
+        alert("Number cannot start with 0");
+        return;
+      }
+      for (let i = 0; i < num.length - 1; i++) {
+        if (num[i] >= num[i+1]) {
+          alert("Digits must be in ascending order!");
+          return;
+        }
+      }
+      alert("Valid number!");
+    }
+  </script>
 </head>
 <body>
-  <h2>Submit Your Review</h2>
-  <form id="reviewForm">
-    <input type="text" id="name" placeholder="Your Name">
-    <span id="nameError" class="error"></span>
-
-    <input type="email" id="email" placeholder="Your Email">
-    <span id="emailError" class="error"></span>
-
-    <input type="number" id="rating" placeholder="Rating (1-5)" min="1" max="5">
-    <span id="ratingError" class="error"></span>
-
-    <textarea id="review" placeholder="Write your review (max 300 characters)" maxlength="300"></textarea>
-    <span id="reviewError" class="error"></span>
-
-    <button type="submit">Submit Review</button>
-  </form>
-
-  <script>
-    document.getElementById("reviewForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      let valid = true;
-
-      // Name validation
-      const name = document.getElementById("name").value.trim();
-      if (name === "") {
-        document.getElementById("nameError").textContent = "Name is required.";
-        valid = false;
-      } else {
-        document.getElementById("nameError").textContent = "";
-      }
-
-      // Email validation
-      const email = document.getElementById("email").value.trim();
-      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-      if (!email.match(emailPattern)) {
-        document.getElementById("emailError").textContent = "Enter a valid email.";
-        valid = false;
-      } else {
-        document.getElementById("emailError").textContent = "";
-      }
-
-      // Rating validation
-      const rating = document.getElementById("rating").value;
-      if (rating < 1 || rating > 5 || rating === "") {
-        document.getElementById("ratingError").textContent = "Rating must be between 1 and 5.";
-        valid = false;
-      } else {
-        document.getElementById("ratingError").textContent = "";
-      }
-
-      // Review validation
-      const review = document.getElementById("review").value.trim();
-      if (review === "") {
-        document.getElementById("reviewError").textContent = "Review cannot be empty.";
-        valid = false;
-      } else {
-        document.getElementById("reviewError").textContent = "";
-      }
-
-      if (valid) {
-        alert("Review submitted successfully!");
-        this.reset();
-      }
-    });
-  </script>
+  <h2>Four Digit Number Validation</h2>
+  <input type="text" id="num" maxlength="4">
+  <button onclick="validateNumber()">Validate</button>
 </body>
 </html>
-    
