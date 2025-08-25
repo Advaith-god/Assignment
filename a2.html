@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subscription Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .error { color: red; font-size: 14px; }
+    input { display: block; margin-bottom: 10px; width: 300px; padding: 8px; }
+    label { display: block; margin: 5px 0; }
+    button { padding: 8px 12px; }
+  </style>
+</head>
+<body>
+  <h2>Subscribe Now</h2>
+  <form id="subscriptionForm">
+    <input type="email" id="subEmail" placeholder="Your Email">
+    <span id="subEmailError" class="error"></span>
+
+    <input type="password" id="subPassword" placeholder="Password (min 8 chars)">
+    <span id="subPasswordError" class="error"></span>
+
+    <label>
+      <input type="checkbox" id="terms"> I accept the Terms and Conditions
+    </label>
+    <span id="termsError" class="error"></span>
+
+    <button type="submit">Subscribe</button>
+  </form>
+
+  <script>
+    document.getElementById("subscriptionForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      // Email validation
+      const email = document.getElementById("subEmail").value.trim();
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        document.getElementById("subEmailError").textContent = "Enter a valid email.";
+        valid = false;
+      } else {
+        document.getElementById("subEmailError").textContent = "";
+      }
+
+      // Password validation
+      const password = document.getElementById("subPassword").value;
+      if (password.length < 8) {
+        document.getElementById("subPasswordError").textContent = "Password must be at least 8 characters.";
+        valid = false;
+      } else {
+        document.getElementById("subPasswordError").textContent = "";
+      }
+
+      // Terms validation
+      const terms = document.getElementById("terms").checked;
+      if (!terms) {
+        document.getElementById("termsError").textContent = "You must accept the terms.";
+        valid = false;
+      } else {
+        document.getElementById("termsError").textContent = "";
+      }
+
+      if (valid) {
+        alert("Subscription successful!");
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>
